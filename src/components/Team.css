@@ -1,0 +1,194 @@
+/* ═══════════════════════════════════════════════════════════════
+   Team Section  —  Meet the Founders
+   ═══════════════════════════════════════════════════════════════ */
+
+.meet-team {
+  background: var(--ink);
+  padding-top: 100px;
+  padding-bottom: 110px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background glow */
+.meet-team::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 900px; height: 600px;
+  background: radial-gradient(ellipse at 50% 20%,
+    rgba(201, 168, 76, 0.06) 0%,
+    transparent 65%);
+  pointer-events: none;
+}
+
+/* ── Section header ─────────────────────────────────────────── */
+.meet-team h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+.team-sub {
+  color: rgba(250, 247, 242, 0.36);
+  font-size: 1.1rem;
+  margin-bottom: 72px;
+  line-height: 1.8;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   BOARD OF DIRECTORS
+   ════════════════════════════════════════════════════════════════ */
+.board-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.board-label::before,
+.board-label::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  max-width: 60px;
+  background: rgba(201, 168, 76, 0.3);
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 48px 0;
+  justify-items: center;
+}
+
+.leader-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 220px;
+  padding: 0 12px;
+  position: relative;
+  z-index: 1;
+  cursor: default;
+}
+
+/* Avatar */
+.leader-avatar {
+  width: min(160px, 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 20px;
+  background: rgba(201, 168, 76, 0.07);
+  /* Gold glow ring via box-shadow */
+  box-shadow:
+    0 0 0 1px rgba(201, 168, 76, 0.22),
+    0 0 24px rgba(201, 168, 76, 0.08);
+  transition: box-shadow 0.4s, transform 0.4s;
+}
+
+.leader-card:hover .leader-avatar {
+  box-shadow:
+    0 0 0 2px rgba(201, 168, 76, 0.55),
+    0 0 32px rgba(201, 168, 76, 0.15);
+  transform: translateY(-4px);
+}
+
+.leader-avatar__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  filter: grayscale(15%);
+  transition: filter 0.4s, transform 0.45s;
+}
+
+.leader-card:hover .leader-avatar__img {
+  filter: grayscale(0%);
+  transform: scale(1.06);
+}
+
+/* Name */
+.leader-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.08rem;
+  font-weight: 400;
+  color: var(--cream);
+  line-height: 1.35;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .leader-name {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .meet-team {
+    padding-top: 60px;
+    padding-bottom: 70px;
+  }
+
+  .team-sub {
+    font-size: 1rem;
+    margin-bottom: 44px;
+  }
+
+  .board-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 30px;
+  }
+
+  .board-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 12px;
+  }
+
+  .leader-card {
+    max-width: 100%;
+    padding: 0 4px;
+  }
+
+  .leader-avatar {
+    width: min(124px, 100%);
+    margin-bottom: 12px;
+  }
+
+  .leader-name {
+    font-size: 0.92rem;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 360px) {
+  .board-grid {
+    gap: 22px 8px;
+  }
+
+  .leader-avatar {
+    width: min(108px, 100%);
+  }
+
+  .leader-name {
+    font-size: 0.85rem;
+  }
+}
+

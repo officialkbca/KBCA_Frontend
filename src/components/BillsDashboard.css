@@ -1,0 +1,316 @@
+/* BillsDashboard.css - Google Material Design Inspired Minimalist Theme */
+
+.bills-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #202124;
+}
+
+/* Header & Navigation */
+.bills-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #dadce0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 48px;
+}
+
+.bills-header-top {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0 16px 0;
+}
+
+.bills-back-link {
+  color: #5f6368;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.bills-back-link:hover {
+  color: #1a73e8;
+}
+
+.bills-main-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: #202124;
+}
+
+.bills-tabs-container {
+  display: flex;
+  gap: 32px;
+}
+
+.bills-tab {
+  background: none;
+  border: none;
+  padding: 12px 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #5f6368;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+}
+
+.bills-tab:hover {
+  color: #1a73e8;
+}
+
+.bills-tab.active {
+  color: #1a73e8;
+  border-bottom-color: #1a73e8;
+}
+
+/* Main Area */
+.bills-main {
+  flex: 1;
+  padding: 32px 48px;
+  overflow-y: auto;
+}
+
+.bills-content-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Cards */
+.bills-card {
+  background-color: #ffffff;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+}
+
+.bills-card-flat {
+  background-color: #ffffff;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.bills-card-title {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #202124;
+  margin-bottom: 16px;
+}
+
+/* Forms */
+.bills-form-group {
+  margin-bottom: 20px;
+}
+
+.bills-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #3c4043;
+  margin-bottom: 8px;
+}
+
+.bills-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  font-size: 1rem;
+  color: #202124;
+  background-color: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bills-input:focus {
+  outline: none;
+  border-color: #1a73e8;
+  box-shadow: inset 0 0 0 1px #1a73e8;
+}
+
+.bills-file-input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 1px dashed #dadce0;
+  border-radius: 4px;
+  background-color: #f8f9fa;
+  cursor: pointer;
+}
+
+.bills-file-input:hover {
+  background-color: #f1f3f4;
+}
+
+/* Buttons */
+.bills-btn-primary {
+  background-color: #1a73e8;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 24px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+}
+
+.bills-btn-primary:hover:not(:disabled) {
+  background-color: #174ea6;
+  box-shadow: 0 1px 3px 0 rgba(60,64,67,0.3), 0 4px 8px 3px rgba(60,64,67,0.15);
+}
+
+.bills-btn-primary:disabled {
+  background-color: #e8eaed;
+  color: #9aa0a6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* History Lists */
+.bills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bills-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  background-color: #ffffff;
+  transition: box-shadow 0.2s ease;
+}
+
+.bills-list-item:hover {
+  box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+}
+
+.bills-item-amount {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #202124;
+}
+
+.bills-item-date {
+  font-size: 0.875rem;
+  color: #5f6368;
+  margin-top: 4px;
+}
+
+.bills-status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bills-status-pending {
+  background-color: #fef7e0;
+  color: #b06000;
+}
+
+.bills-status-paid {
+  background-color: #e6f4ea;
+  color: #137333;
+}
+
+.bills-status-rejected {
+  background-color: #fce8e6;
+  color: #c5221f;
+}
+
+.bills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 24px;
+}
+
+.bills-alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  font-size: 0.875rem;
+}
+
+.bills-alert-error {
+  background-color: #fce8e6;
+  color: #c5221f;
+  border: 1px solid #fad2cf;
+}
+
+.bills-alert-success {
+  background-color: #e6f4ea;
+  color: #137333;
+  border: 1px solid #ceead6;
+}
+
+/* User Selection Row */
+.bills-user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #dadce0;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+
+.bills-user-name {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.bills-user-email {
+  font-size: 0.875rem;
+  color: #5f6368;
+}
+
+.bills-total-badge {
+  background-color: #e8f0fe;
+  color: #1a73e8;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.bills-selectable-row {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid #f1f3f4;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.bills-selectable-row:hover {
+  background-color: #f8f9fa;
+}
+
+.bills-selectable-row.selected {
+  background-color: #e8f0fe;
+}
+
+.bills-checkbox {
+  width: 18px;
+  height: 18px;
+  margin-right: 16px;
+  cursor: pointer;
+  accent-color: #1a73e8;
+}

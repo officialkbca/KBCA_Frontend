@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Allow: /mahurat
+
+# Auth-gated admin page — do not index
+Disallow: /dashboard
+
+# API routes — not public content
+Disallow: /api/
+
+Sitemap: https://www.kbcahyd.co.in/sitemap.xml

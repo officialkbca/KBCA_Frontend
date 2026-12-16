@@ -1,0 +1,352 @@
+/* Popup Modal Style */
+.app-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.app-main {
+  transition: filter 0.4s ease;
+}
+
+.app-wrapper.member-panel-open .app-main {
+  /* Optional: blur the background when popup is open */
+  filter: blur(4px);
+}
+
+/* Login Popup Modal */
+.become-member {
+  position: fixed;
+  inset: 0;
+  background: rgba(19, 0, 31, 0.88);
+  backdrop-filter: blur(8px);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+}
+
+.become-member.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.become-member::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(201, 168, 76, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.become-member-content {
+  position: relative;
+  z-index: 1;
+  width: 90%;
+  max-width: 500px;
+  background: var(--ink);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  padding: 72px 50px 60px;
+  transform: translateY(20px) scale(0.95);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Profile modal: fixed height, flex column, inner scrolls */
+.become-member-content.profile-modal {
+  height: 680px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.become-member.open .become-member-content {
+  transform: translateY(0) scale(1);
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  z-index: 10;
+}
+
+.close-btn::before,
+.close-btn::after,
+.meetup-close::before,
+.meetup-close::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 999px;
+  top: 50%;
+  left: 50%;
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+.close-btn::before,
+.meetup-close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.close-btn::after,
+.meetup-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.close-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(201, 168, 76, 0.05);
+}
+
+.profile-modal .become-member-inner {
+  flex: 1;
+  overflow-y: auto;
+  padding: 48px 44px 36px;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: none;
+}
+
+.profile-modal .become-member-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.become-member h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.15;
+  margin-top: 8px;
+  margin-bottom: 24px;
+}
+
+.become-member h2 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.become-member p {
+  color: rgba(250, 247, 242, 0.5);
+  font-size: 0.96rem;
+  line-height: 1.85;
+  margin-bottom: 48px;
+}
+
+.form-note {
+  color: rgba(250, 247, 242, 0.35);
+  font-size: 0.84rem;
+  line-height: 1.8;
+  margin-top: 32px;
+  font-style: italic;
+}
+
+/* Form Styling */
+.membership-form {
+  display: grid;
+  gap: 28px;
+  margin-bottom: 48px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 12px 16px;
+  background: rgba(201, 168, 76, 0.03);
+  border: 1px solid var(--border);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  transition: all 0.3s;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(250, 247, 242, 0.25);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: rgba(201, 168, 76, 0.06);
+  box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.1);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group.checkbox-group {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.form-group.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: none;
+  font-weight: 400;
+  cursor: pointer;
+  color: rgba(250, 247, 242, 0.65);
+  margin: 0;
+}
+
+.form-group.checkbox-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--gold);
+}
+
+/* ── Mobile responsive ── */
+@media (max-width: 600px) {
+
+  /* Overlay stays centered — no bottom-sheet */
+  .become-member {
+    align-items: center;
+    padding: 0 12px;
+  }
+
+  /* All modals: uniform 90vh fixed height, centered, scrollable inside */
+  .become-member-content {
+    width: 100%;
+    max-width: 100%;
+    height: 90vh;
+    max-height: 90vh;
+    padding: 56px 24px 36px;
+    border-radius: 12px;
+    /* Slide in from slightly below — consistent animation */
+    transform: translateY(40px) scale(0.97);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+  }
+
+  .become-member-content::-webkit-scrollbar {
+    display: none;
+  }
+
+  .become-member.open .become-member-content {
+    transform: translateY(0) scale(1);
+  }
+
+  /* Profile modal on mobile — same 90vh, inner div scrolls */
+  .become-member-content.profile-modal {
+    height: 90vh;
+    max-height: 90vh;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .profile-modal .become-member-inner {
+    padding: 44px 24px 28px;
+  }
+
+  /* Stack form rows on mobile */
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Google OAuth button ── */
+.google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.google-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(201, 168, 76, 0.4);
+  box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.08), 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.google-btn:active:not(:disabled) {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.google-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.google-btn__icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+/* ── OR divider between Google button and email form ── */
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 0 0;
+  color: rgba(250, 247, 242, 0.3);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.or-divider::before,
+.or-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border, rgba(255, 255, 255, 0.1));
+}
+

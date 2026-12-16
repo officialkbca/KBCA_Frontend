@@ -1,0 +1,398 @@
+/* Page wrapper — centered single column */
+.meetup-page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 100px 40px 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Header */
+.meetup-header {
+  margin-bottom: 56px;
+}
+
+.meetup-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.meetup-eyebrow::before,
+.meetup-eyebrow::after {
+  content: '';
+  height: 1px;
+  width: 28px;
+  background: var(--gold-dim);
+  flex-shrink: 0;
+}
+
+.meetup-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.meetup-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.meetup-desc {
+  color: rgba(250,247,242,0.5);
+  font-size: 0.96rem;
+  line-height: 1.85;
+  margin-bottom: 24px;
+}
+.meetup-desc strong {
+  color: var(--cream);
+  font-weight: 500;
+}
+
+/* Meta strip */
+.meetup-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 0;
+  font-size: 0.82rem;
+  color: rgba(250,247,242,0.5);
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+.meetup-meta-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold-dim);
+  margin: 0 14px;
+  flex-shrink: 0;
+}
+
+/* Section */
+.meetup-section {
+  margin-bottom: 48px;
+}
+.meetup-qr-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  margin: 12px 0 4px;
+  border-radius: 16px;
+  border: 1px solid rgba(201, 168, 76, 0.24);
+  background: linear-gradient(135deg, #ffffff 0%, #f6efe1 100%);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+.meetup-qr-card img {
+  display: block;
+  width: min(100%, 220px);
+  max-width: 220px;
+  height: auto;
+  border-radius: 10px;
+}
+.meetup-section-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Pricing strip */
+.meetup-pricing-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.meetup-price-card {
+  border: 1px solid var(--border);
+  padding: 20px 16px;
+  text-align: center;
+  background: rgba(201,168,76,0.02);
+  transition: border-color 0.3s;
+}
+.meetup-price-card:hover {
+  border-color: var(--border-strong);
+}
+.meetup-price-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 6px;
+}
+.meetup-price-age {
+  font-size: 0.72rem;
+  color: rgba(250,247,242,0.35);
+  margin-bottom: 10px;
+}
+.meetup-price-amount {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+/* Form */
+.meetup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Counter fields — horizontal row layout */
+.meetup-counter-field {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.meetup-counter-field:first-of-type {
+  border-top: none;
+}
+.meetup-counter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.meetup-counter-label {
+  font-size: 0.88rem;
+  color: var(--cream);
+  font-weight: 400;
+  display: block;
+  margin-bottom: 3px;
+}
+.meetup-counter-sub {
+  font-size: 0.74rem;
+  color: rgba(250,247,242,0.35);
+}
+.meetup-counter-rate-tag {
+  font-size: 0.72rem;
+  color: var(--gold-dim);
+  font-style: italic;
+  margin-top: 8px;
+  text-align: right;
+}
+.meetup-counter-btn {
+  width: 40px;
+  height: 40px;
+  background: rgba(201,168,76,0.05);
+  border: 1px solid var(--border);
+  color: var(--cream);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  flex-shrink: 0;
+}
+.meetup-counter-btn:hover {
+  background: rgba(201,168,76,0.14);
+  border-color: var(--border-strong);
+  color: var(--gold);
+}
+.meetup-counter-input {
+  width: 60px;
+  height: 40px;
+  text-align: center;
+  background: rgba(201,168,76,0.03);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-left: none;
+  border-right: none;
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.meetup-counter-input::-webkit-outer-spin-button,
+.meetup-counter-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+/* Live total */
+.meetup-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 0 32px;
+}
+.meetup-total-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 6px;
+}
+.meetup-total-breakdown {
+  font-size: 0.8rem;
+  color: rgba(250,247,242,0.35);
+}
+.meetup-total-amount {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.6rem, 5vw, 3.8rem);
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.meetup-submit {
+  width: 100%;
+  margin-bottom: 16px;
+}
+.meetup-footnote {
+  color: rgba(250,247,242,0.3) !important;
+  font-size: 0.78rem !important;
+  text-align: center;
+  margin-bottom: 0 !important;
+  font-style: italic;
+}
+.meetup-info {
+  color: #d7c17b;
+  font-size: 0.95rem;
+  margin: 12px 0 0;
+  text-align: center;
+}
+.payment-warning-note {
+  color: #c13f41 !important;
+  font-weight: 700;
+  animation: blink 1s step-start infinite;
+}
+.meetup-checkout-container {
+  width: 100%;
+  min-height: 640px;
+  height: 100%;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(19, 0, 31, 0.97);
+}
+
+.meetup-payment-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  background: rgba(0, 0, 0, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.meetup-payment-overlay.open {
+  display: flex;
+}
+
+.meetup-payment-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(980px, 100%);
+  max-height: min(90vh, 860px);
+  height: min(90vh, 860px);
+  padding: 0;
+  margin: 0;
+  background: rgba(19, 0, 31, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 26px;
+  box-shadow: 0 38px 90px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.meetup-payment-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--cream);
+  font-size: 1.4rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  border-radius: 999px;
+}
+
+.meetup-payment-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Success state */
+.meetup-success {
+  text-align: center;
+  padding: 28px 0 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.meetup-success-icon {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  background: transparent;
+}
+.meetup-success-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.2;
+}
+.meetup-success-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+.meetup-success-desc {
+  color: rgba(250,247,242,0.5) !important;
+  font-size: 0.96rem !important;
+  line-height: 1.85;
+  margin-bottom: 8px !important;
+  max-width: 420px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .meetup-page {
+    padding: 80px 24px 80px;
+  }
+  .meetup-close {
+    top: 20px;
+    right: 20px;
+  }
+  .meetup-pricing-strip {
+    gap: 8px;
+  }
+  .meetup-price-card {
+    padding: 14px 8px;
+  }
+  .meetup-total-amount {
+    font-size: 2.4rem;
+  }
+}
+

@@ -1,0 +1,128 @@
+/* Collective Leadership — sits directly below Meet the Founders */
+.collective {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(201, 168, 76, 0.07) 0%, transparent 60%),
+    var(--ink);
+  border-top: 1px solid var(--border);
+  padding-top: 100px;
+  padding-bottom: 110px;
+}
+
+.collective-inner {
+  max-width: 1080px;
+}
+
+.collective-head {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.collective h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--cream);
+  margin-bottom: 20px;
+}
+
+.collective h2 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.collective-motto {
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.8;
+  color: var(--gold-light);
+}
+
+/* Keep each short sentence whole when the line wraps */
+.collective-motto span,
+.collective-goal span {
+  display: inline-block;
+}
+
+.collective-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 64px;
+}
+
+.collective-body p {
+  color: rgba(250, 247, 242, 0.72);
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.collective-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-style: italic;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--cream);
+  max-width: 860px;
+  margin: 60px auto;
+  padding: 36px 0;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.collective-close {
+  text-align: center;
+  margin-top: 64px;
+}
+
+.collective-goal {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  line-height: 1.4;
+  color: var(--gold);
+  margin-bottom: 32px;
+}
+
+.collective-org {
+  color: var(--cream);
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.collective-bengali {
+  font-family: 'Noto Serif Bengali', serif;
+  font-size: 1.25rem;
+  line-height: 1.8;
+  color: var(--gold);
+}
+
+.collective-values {
+  color: rgba(250, 247, 242, 0.72);
+  font-size: 1rem;
+}
+
+@media (max-width: 760px) {
+  .collective {
+    padding-top: 60px;
+    padding-bottom: 70px;
+  }
+
+  .collective-head {
+    margin-bottom: 36px;
+  }
+
+  .collective-body {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .collective-quote {
+    margin: 40px auto;
+    padding: 28px 0;
+  }
+
+  .collective-close {
+    margin-top: 44px;
+  }
+}

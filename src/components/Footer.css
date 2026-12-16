@@ -1,0 +1,154 @@
+/* Footer */
+footer {
+  background: #000000;
+  color: #9ca3af;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 64px 60px 40px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+.social-icons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.social-icon {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: color 0.3s;
+  cursor: pointer;
+}
+
+.social-icon:hover {
+  color: #ffffff;
+}
+
+.social-icon svg {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  padding: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #9ca3af;
+  border-radius: 4px;
+  transition: border-color 0.3s, color 0.3s, background 0.3s;
+}
+
+.social-icon:hover svg {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.footer-brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #d1d5db;
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+}
+
+.footer-brand-bengali {
+  font-family: 'Noto Serif Bengali', serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #9ca3af;
+  margin-bottom: 20px;
+}
+
+.footer-tagline {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #9ca3af;
+  line-height: 1.75;
+  max-width: 260px;
+}
+
+.footer-col-title {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #d1d5db;
+  margin-bottom: 20px;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 12px;
+}
+
+.footer-links a {
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 400;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-copy {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: #888888;
+  letter-spacing: 0.05em;
+}
+
+.footer-kondapur {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: #888888;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.corner-tl {
+  top: 20px;
+  left: 20px;
+}
+
+.corner-tr {
+  top: 20px;
+  right: 20px;
+  transform: scaleX(-1);
+}
+
+.corner-bl {
+  bottom: 20px;
+  left: 20px;
+  transform: scaleY(-1);
+}
+
+.corner-br {
+  bottom: 20px;
+  right: 20px;
+  transform: scale(-1);
+}
