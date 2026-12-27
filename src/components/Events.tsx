@@ -143,7 +143,7 @@ export default function Events() {
                   alt=""
                   style={{ width: '16px', height: '16px' }}
                 />
-                Venue: To Be Announced
+                Venue: Rangbhoomi Hyderabad
               </span>
             </div>
           </div>
