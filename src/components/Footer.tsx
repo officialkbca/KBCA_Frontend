@@ -164,7 +164,7 @@ export default function Footer({ isLoggedIn, onOpenMembership, onOpenProfile, hi
                 <span>9866264400</span>
               </a>
               <a
-                href="https://chat.whatsapp.com/Ca5fzDTYeDc4PbkPmeRqgx"
+                href="https://chat.whatsapp.com/D3E7WE7YZDT1uvF2VvREnu"
                 target="_blank"
                 rel="noopener"
                 className="social-icon"
