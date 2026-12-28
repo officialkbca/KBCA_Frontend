@@ -102,7 +102,7 @@ export default function Events() {
                 ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }}
           >
-            View Calendar
+            View Events Calendar
           </a>
         </div>
         <div className="events-grid">
