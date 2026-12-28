@@ -7,6 +7,7 @@ import {
   getUserInfoCookie,
   saveUserInfoCookie,
   clearUserInfoCookie,
+  isActiveMember,
 } from '../utils/cookies';
 
 export function useCurrentUser() {
@@ -26,14 +27,7 @@ export function useCurrentUser() {
   const [userPicture, setUserPicture] = useState<string | null>(() => {
     return cachedUser?.picture_url || (typeof window !== 'undefined' ? localStorage.getItem('user_picture') : null);
   });
-  const [isMember, setIsMember] = useState<boolean>(() => {
-    return Boolean(
-      cachedUser?.founding_member ||
-      cachedUser?.yearly_membership ||
-      cachedUser?.yearly_individual_membership ||
-      cachedUser?.lifetime_membership
-    );
-  });
+  const [isMember, setIsMember] = useState<boolean>(() => isActiveMember(cachedUser));
   const [executiveRole, setExecutiveRole] = useState<string | null>(() => cachedUser?.executive_role || null);
   const [hasBijoyaRegistration, setHasBijoyaRegistration] = useState(false);
   const [hasChaduibhatiRegistration, setHasChaduibhatiRegistration] = useState(false);
@@ -76,6 +70,7 @@ export function useCurrentUser() {
             yearly_membership: Boolean(data.yearly_membership),
             yearly_individual_membership: Boolean(data.yearly_individual_membership),
             lifetime_membership: Boolean(data.lifetime_membership),
+            membership: data.membership ?? null,
             executive_role: data.executive_role,
           });
 
@@ -83,7 +78,7 @@ export function useCurrentUser() {
             setUserPicture(data.picture_url);
             localStorage.setItem('user_picture', data.picture_url);
           }
-          setIsMember(!!(data.founding_member || data.yearly_membership || data.yearly_individual_membership || data.lifetime_membership));
+          setIsMember(isActiveMember(data));
           setExecutiveRole(data.executive_role || null);
           setHasBijoyaRegistration(!!data.bijoya_registration_status);
           setHasChaduibhatiRegistration(!!data.chaduibhati_registration_status);

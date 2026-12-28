@@ -124,6 +124,13 @@ export default function Navigation({
           >
             Leadership Team
           </a>
+          <a
+            href="/membership"
+            className="explore-dropdown-item"
+            onClick={() => setIsBentoOpen(false)}
+          >
+            Membership
+          </a>
         </div>
       </div>
 

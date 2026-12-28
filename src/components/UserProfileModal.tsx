@@ -4,7 +4,9 @@ import {
   savePersonalProfileCookies,
   getUserInfoCookie,
   saveUserInfoCookie,
+  isActiveMember,
 } from '../utils/cookies';
+import { Benefits, formatDate } from '../utils/membership';
 import { formatBijoyaCurrySummary } from '../utils/bijoya';
 import { CHADUIBHATI_VENUE_MAP_URL, formatChaduibhatiCurrySummary } from '../utils/chaduibhati';
 import { buildQrCodeUrl } from '../utils/cashfree';
@@ -13,7 +15,7 @@ interface UserProfileModalProps {
   isOpen: boolean;
   onClose: () => void;
   onLogout: () => void;
-  onOpenMembershipRegistration: (isUpgrade?: boolean) => void;
+  onOpenMembershipRegistration: () => void;
   userPicture?: string | null;
 }
 
@@ -28,6 +30,7 @@ interface UserProfile {
   yearly_membership?: boolean;
   yearly_individual_membership?: boolean;
   lifetime_membership?: boolean;
+  membership?: Benefits | null;
   executive_role?: string | null;
   bijoya_registration_status?: boolean;
   bijoya_registered_persons?: number;
@@ -172,6 +175,7 @@ export default function UserProfileModal({ isOpen, onClose, onLogout, onOpenMemb
             yearly_membership: Boolean(data.yearly_membership),
             yearly_individual_membership: Boolean(data.yearly_individual_membership),
             lifetime_membership: Boolean(data.lifetime_membership),
+            membership: data.membership ?? null,
             executive_role: data.executive_role,
           });
         })
@@ -247,12 +251,8 @@ export default function UserProfileModal({ isOpen, onClose, onLogout, onOpenMemb
     }
   };
 
-  const isMember = profile && (
-    profile.founding_member ||
-    profile.lifetime_membership ||
-    profile.yearly_membership ||
-    profile.yearly_individual_membership
-  );
+  const isMember = isActiveMember(profile);
+  const newTier = profile?.membership?.source === 'membership' ? profile.membership : null;
 
 
   if (!isOpen && !profile) return null;
@@ -502,55 +502,28 @@ export default function UserProfileModal({ isOpen, onClose, onLogout, onOpenMemb
                           {profile.lifetime_membership && (
                             <span style={badgeStyle('linear-gradient(90deg,#9b51e0,#6bb5ff)', '#fff')}>Lifetime Member</span>
                           )}
-                          {!profile.lifetime_membership && profile.yearly_membership && (
+                          {newTier && (
+                            <span style={badgeStyle('linear-gradient(90deg,var(--gold),var(--gold-dim))', '#111')}>{newTier.label}</span>
+                          )}
+                          {!newTier && !profile.lifetime_membership && profile.yearly_membership && (
                             <span style={badgeStyle('linear-gradient(90deg,#56ccf2,#2f80ed)', '#fff')}>Yearly Member</span>
                           )}
-                          {!profile.lifetime_membership && profile.yearly_individual_membership && (
+                          {!newTier && !profile.lifetime_membership && profile.yearly_individual_membership && (
                             <span style={badgeStyle('linear-gradient(90deg,#43e97b,#38f9d7)', '#111')}>Individual Member</span>
                           )}
                         </div>
                         <span style={{ fontSize: '0.75rem', color: 'rgba(67,233,123,0.8)', fontFamily: "'DM Sans', sans-serif", letterSpacing: '0.05em' }}>{'●'} Active</span>
 
-                        {/* Upgrade banner for Yearly and Individual members */}
-                        {!profile.lifetime_membership && (profile.yearly_membership || profile.yearly_individual_membership) && (
-                          <div style={{ marginTop: '14px', padding: '16px', background: 'linear-gradient(135deg, rgba(155, 81, 224, 0.08), rgba(107, 181, 255, 0.04))', borderRadius: '10px', border: '1px solid rgba(155, 81, 224, 0.25)' }}>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
-                              <span style={{ fontSize: '0.72rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#c38bfa', fontWeight: 700, fontFamily: "'DM Sans', sans-serif" }}>
-                                Upgrade to Lifetime
-                              </span>
-                              <span style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--gold)', fontFamily: "'DM Sans', sans-serif" }}>
-                                {profile.yearly_membership ? '₹7,000' : '₹9,000'}
-                              </span>
-                            </div>
-                            <p style={{ color: 'rgba(250,247,242,0.65)', fontSize: '0.8rem', fontFamily: "'DM Sans', sans-serif", margin: '0 0 14px', lineHeight: '1.5' }}>
-                              {profile.yearly_membership
-                                ? 'Pay ₹7,000 to upgrade and enjoy lifetime benefits.'
-                                : 'Pay ₹9,000 to upgrade and enjoy lifetime benefits.'}
-                            </p>
-                            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '6px' }}>
-                              <button
-                                className="btn-primary"
-                                onClick={() => {
-                                  onClose();
-                                  onOpenMembershipRegistration(true);
-                                }}
-                                style={{
-                                  fontSize: '0.72rem',
-                                  padding: '8px 24px',
-                                  minWidth: 'unset',
-                                  letterSpacing: '0.12em',
-                                  background: 'linear-gradient(135deg, #9b51e0, #6bb5ff)',
-                                  borderColor: 'transparent',
-                                  color: '#fff',
-                                  boxShadow: '0 4px 12px rgba(155, 81, 224, 0.3)',
-                                  cursor: 'pointer'
-                                }}
-                              >
-                                Upgrade to Lifetime
-                              </button>
-                            </div>
-                          </div>
+                        {profile.membership && (
+                          <span style={{ fontSize: '0.8rem', color: 'rgba(250,247,242,0.65)', fontFamily: "'DM Sans', sans-serif", lineHeight: 1.5 }}>
+                            {profile.membership.valid_until ? `Valid until ${formatDate(profile.membership.valid_until)}` : 'Every Gold Celebrate benefit, for life'}
+                            {newTier
+                              ? ` · covers ${newTier.people_covered === 1 ? '1 person' : `${newTier.people_covered} people`}`
+                              : ` · covers ${profile.membership.max_people === 1 ? '1 person' : `up to ${profile.membership.max_people} people`}`}
+                            {profile.membership.membership_no && <><br />{profile.membership.membership_no}</>}
+                          </span>
                         )}
+                        <a href="/membership#cards" onClick={onClose} style={{ fontSize: '0.8rem', color: 'var(--gold)', fontFamily: "'DM Sans', sans-serif" }}>View digital membership card</a>
                       </div>
                     ) : (
                       <div style={{ marginTop: '10px', padding: '16px', background: 'rgba(255,215,130,0.04)', borderRadius: '10px', border: '1px solid rgba(255,215,130,0.14)', textAlign: 'center' }}>

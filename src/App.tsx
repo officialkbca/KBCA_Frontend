@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { lazy, Suspense, useState, useEffect, useCallback } from 'react';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -9,7 +9,6 @@ import JoinCTA from './components/JoinCTA';
 import Footer from './components/Footer';
 import LoginModal from './components/LoginModal';
 import UserProfileModal from './components/UserProfileModal';
-import MembershipRegistrationModal from './components/MembershipRegistrationModal';
 import DonateModal from './components/DonateModal';
 
 import Dashboard from './components/Dashboard';
@@ -22,6 +21,10 @@ import { ChaduibhatiRegistrationModal } from './components/ChaduibhatiRegistrati
 import TodoBoard from './components/TodoBoard';
 import CookieBanner from './components/CookieBanner';
 import { useCurrentUser } from './hooks/useCurrentUser';
+
+// Loaded on demand: the page brings its own styles, fonts and policy text.
+const Membership = lazy(() => import('./components/Membership'));
+const MembershipPolicy = lazy(() => import('./components/Membership').then((m) => ({ default: m.MembershipPolicy })));
 
 interface AppProps {
   googleClientId?: string;
@@ -54,6 +57,7 @@ function App({ googleClientId }: AppProps = {}) {
     isLoggedIn,
     userName,
     userEmail,
+    userPhone,
     userPicture,
     isMember,
     executiveRole,
@@ -63,8 +67,6 @@ function App({ googleClientId }: AppProps = {}) {
 
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
-  const [showMembershipModal, setShowMembershipModal] = useState(false);
-  const [isMembershipUpgrade, setIsMembershipUpgrade] = useState(false);
   const [showDonateModal, setShowDonateModal] = useState(false);
   const [showBijoyaModal, setShowBijoyaModal] = useState<boolean>(isBijoyaReturnUrl);
   const [showChaduibhatiModal, setShowChaduibhatiModal] = useState<boolean>(isChaduibhatiReturnUrl);
@@ -87,10 +89,6 @@ function App({ googleClientId }: AppProps = {}) {
       setShowLoginModal(true);
     }
 
-    if (cashfreeReturn && cashfreeFlow === 'membership') {
-      setShowMembershipModal(true);
-    }
-
     if (cashfreeReturn && cashfreeFlow === 'donate_modal') {
       setShowDonateModal(true);
     }
@@ -110,7 +108,7 @@ function App({ googleClientId }: AppProps = {}) {
 
   useEffect(() => {
     refreshUser();
-  }, [showLoginModal, showMembershipModal, showBijoyaModal, showChaduibhatiModal, refreshUser]);
+  }, [showLoginModal, showBijoyaModal, showChaduibhatiModal, refreshUser]);
 
   const onLogout = () => {
     handleLogout();
@@ -125,16 +123,13 @@ function App({ googleClientId }: AppProps = {}) {
   };
 
   /**
-   * Opens the correct modal depending on login/membership state:
-   * - not logged in → login modal
-   * - logged in but not member → membership registration
-   * - logged in and member → profile (to view/manage membership)
+   * Members see their profile; everyone else goes to the membership page.
    */
   const handleOpenMembership = useCallback(() => {
     if (isLoggedIn && isMember) {
       setShowProfileModal(true);
     } else {
-      setShowMembershipModal(true);
+      window.location.href = '/membership';
     }
   }, [isLoggedIn, isMember]);
 
@@ -143,6 +138,7 @@ function App({ googleClientId }: AppProps = {}) {
   const isBillsPage = currentPath === '/bills';
   const isTodoPage = currentPath === '/todo';
   const isMembershipPage = currentPath === '/membership' || currentPath === '/membership/';
+  const isPolicyPage = currentPath === '/membership/policy' || currentPath === '/membership/policy/';
   const isDonatePage = currentPath === '/donate' || currentPath === '/donate/success';
   const isBijoyaPage = currentPath === '/bijoya' || currentPath === '/bijoya/' || currentPath === '/bijoya-sammilani' || currentPath === '/bijoya-sammilani/';
   const isChaduibhatiPage = currentPath === '/chaduibhati' || currentPath === '/chaduibhati/';
@@ -175,20 +171,8 @@ function App({ googleClientId }: AppProps = {}) {
         isOpen={showProfileModal}
         onClose={() => setShowProfileModal(false)}
         onLogout={onLogout}
-        onOpenMembershipRegistration={(isUpgrade) => {
-          setIsMembershipUpgrade(!!isUpgrade);
-          setShowMembershipModal(true);
-        }}
+        onOpenMembershipRegistration={handleOpenMembership}
         userPicture={userPicture}
-      />
-      <MembershipRegistrationModal
-        isOpen={showMembershipModal}
-        onClose={() => {
-          setShowMembershipModal(false);
-          setIsMembershipUpgrade(false);
-        }}
-        userEmail={userEmail}
-        initialUpgrade={isMembershipUpgrade}
       />
       <DonateModal
         isOpen={showDonateModal}
@@ -270,57 +254,25 @@ function App({ googleClientId }: AppProps = {}) {
     );
   }
 
+  if (isPolicyPage) {
+    return <Suspense fallback={null}><MembershipPolicy /></Suspense>;
+  }
+
   if (isMembershipPage) {
     return (
       <div className={`app-wrapper ${showLoginModal || showProfileModal ? 'member-panel-open' : ''}`}>
-        <div className="app-main" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--ink, #0b0c10)', padding: '40px 20px' }}>
-          <div style={{ textAlign: 'center', maxWidth: '520px', width: '100%', padding: '48px 32px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(201, 168, 76, 0.2)', borderRadius: '16px', backdropFilter: 'blur(10px)' }}>
-            <div style={{ fontSize: '3rem', marginBottom: '20px' }}>🏛️</div>
-            <h1 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", color: 'var(--gold, #c9a84c)', fontSize: '2.2rem', fontWeight: 400, margin: '0 0 16px', letterSpacing: '0.04em' }}>
-              KBCA Membership
-            </h1>
-            <p style={{ color: 'var(--cream, #e8dcc8)', fontSize: '1.05rem', lineHeight: '1.8', margin: '0 0 32px', opacity: 0.85 }}>
-              Become a part of the Kondapur Bengali Cultural Association. Enjoy exclusive member privileges, cultural events, community support, and festival celebrations.
-            </p>
-            <button
-              onClick={handleOpenMembership}
-              style={{
-                display: 'inline-block',
-                padding: '14px 38px',
-                background: 'linear-gradient(135deg, var(--gold, #c9a84c), #e5c158)',
-                color: '#0b0c10',
-                border: 'none',
-                borderRadius: '8px',
-                fontSize: '0.92rem',
-                fontWeight: 600,
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
-                cursor: 'pointer',
-                transition: 'all 0.3s ease',
-                boxShadow: '0 4px 18px rgba(201, 168, 76, 0.3)',
-              }}
-              onMouseOver={e => {
-                e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = '0 6px 24px rgba(201, 168, 76, 0.45)';
-              }}
-              onMouseOut={e => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 4px 18px rgba(201, 168, 76, 0.3)';
-              }}
-            >
-              {isLoggedIn && isMember ? 'View Your Membership' : 'Join Membership'}
-            </button>
-            <div style={{ marginTop: '24px' }}>
-              <a
-                href="/"
-                style={{ color: 'rgba(250, 247, 242, 0.45)', textDecoration: 'none', fontSize: '0.85rem', letterSpacing: '0.05em' }}
-                onMouseOver={e => (e.currentTarget.style.color = 'var(--gold, #c9a84c)')}
-                onMouseOut={e => (e.currentTarget.style.color = 'rgba(250, 247, 242, 0.45)')}
-              >
-                ← Return to Home
-              </a>
-            </div>
-          </div>
+        <div className="app-main">
+          <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
+            <Membership
+              isLoggedIn={isLoggedIn}
+              userName={userName}
+              userEmail={userEmail}
+              userPhone={userPhone}
+              onOpenLogin={() => setShowLoginModal(true)}
+              onOpenProfile={() => setShowProfileModal(true)}
+              onMembershipChanged={refreshUser}
+            />
+          </Suspense>
         </div>
         {renderModals()}
       </div>
