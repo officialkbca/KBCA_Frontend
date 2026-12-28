@@ -120,7 +120,7 @@ export default function Events() {
               </a>
             </div>
             <div className="event-bengali-title">
-              সরস্বতী বন্দনা · Saraswati Vandana
+              সরস্বতী পূজা · Saraswati Puja
             </div>
             <h3 className="event-title">KBCA Saraswati Puja 2027</h3>
             <p className="event-desc">

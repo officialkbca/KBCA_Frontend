@@ -384,7 +384,7 @@ const Donate: React.FC<{ isModal?: boolean }> = ({ isModal }) => {
             <img src={stampBengali} alt="KBCA Logo" style={{ height: '90px' }} />
           </a>
           <p className="success-msg">
-            Your generosity helps make our Saraswati Vandana a beautiful celebration.
+            Your generosity helps make our Saraswati Puja a beautiful celebration.
           </p>
 
           <div className="success-details">
@@ -430,12 +430,12 @@ const Donate: React.FC<{ isModal?: boolean }> = ({ isModal }) => {
         <div className="donate-container">
           <div className="donate-header">
             <div className="donate-bn-eyebrow">
-              <span lang="bn">সরস্বতী বন্দনা</span>
+              <span lang="bn">সরস্বতী পূজা</span>
               <span className="donate-date-sep">·</span>
               <span>11th &amp; 12th February 2027</span>
             </div>
             <h2>
-              <em>KBCA Saraswati Vandana 2027</em> Donation
+              <em>KBCA Saraswati Puja 2027</em> Donation
             </h2>
             <a href="/" style={{ display: 'inline-block', margin: '16px 0', opacity: 0.9 }}>
               <img src={stampBengali} alt="KBCA Logo" style={{ height: '90px' }} />
@@ -685,7 +685,7 @@ const Donate: React.FC<{ isModal?: boolean }> = ({ isModal }) => {
               {selectedCategory.group === 'bulk' && (
                 <div className="info-banner" style={{ marginBottom: '24px' }}>
                   One-time bulk contribution of <strong>{formatInr(selectedCategory.amount)}</strong>{' '}
-                  towards KBCA Saraswati Vandana 2027.
+                  towards KBCA Saraswati Puja 2027.
                 </div>
               )}
 
