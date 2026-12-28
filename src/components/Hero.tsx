@@ -27,7 +27,7 @@ export default function Hero({
       </p>
       <div className="hero-ctas">
         <a
-          href="https://chat.whatsapp.com/GoCY7dJU8Hj0s5yU4alYel"
+          href="https://chat.whatsapp.com/D3E7WE7YZDT1uvF2VvREnu"
           className="btn-primary"
           target="_blank"
           rel="noopener noreferrer"
