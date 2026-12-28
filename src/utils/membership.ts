@@ -161,11 +161,11 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(path: string, body?: unknown): Promise<T> {
-  const response = await apiFetch(`/memberships${path}`, body === undefined ? { cache: 'no-store' } : {
-    method: 'POST',
+async function request<T>(path: string, body?: unknown, method = 'POST'): Promise<T> {
+  const response = await apiFetch(`/memberships${path}`, body === undefined && method === 'POST' ? { cache: 'no-store' } : {
+    method,
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
+    body: body === undefined ? undefined : JSON.stringify(body),
   });
   const data = await response.json().catch(() => null);
   if (!response.ok || data === null) {
@@ -185,6 +185,10 @@ export const fetchQuote = (tier: TierId, addedPeople: number, year: string) =>
 export const createOrder = (order: OrderRequest & { return_url: string; notify_url: string }) =>
   request<{ order_id: string; payment_session_id: string; quote: Quote }>('/orders', order);
 export const addPermanentPeople = (people: PersonInput[]) => request('/permanent-people', { people });
+export const updatePermanentPerson = (position: number, person: PersonInput) =>
+  request(`/permanent-people/${position}`, person, 'PUT');
+export const removePermanentPerson = (position: number) =>
+  request(`/permanent-people/${position}`, undefined, 'DELETE');
 
 /** Returns null while the payment hasn't gone through. Safe to call again and again. */
 export const confirmOrder = async (orderId: string): Promise<ConfirmedOrder | null> => {

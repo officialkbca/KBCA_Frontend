@@ -10,12 +10,15 @@ import {
   MembershipYear,
   MyMemberships,
   PersonInput,
+  RegisteredPerson,
   Quote,
   TIER_RANK,
   TierId,
   UPGRADE_WINDOW_DAYS,
   addDays,
   addPermanentPeople,
+  removePermanentPerson,
+  updatePermanentPerson,
   fetchMine,
   fetchPlans,
   fetchQuote,
@@ -196,10 +199,83 @@ const missingPerson = (people: PersonInput[], firstNumber: number): string => {
 
 /* ---- Founding and Lifetime Members ---- */
 
+/** One registered person, with Update and Remove. Only Founding and Lifetime Members see this. */
+function RegisteredPersonRow({ person, onChanged }: { person: RegisteredPerson; onChanged: () => Promise<void> }) {
+  const [draft, setDraft] = useState<PersonInput | null>(null);
+  const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
+  const name = `${person.first_name} ${person.last_name}`;
+  const id = `kbm-registered-${person.position}`;
+
+  const run = async (action: () => Promise<unknown>) => {
+    setError('');
+    setSaving(true);
+    try {
+      await action();
+      setDraft(null);
+      await onChanged();
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const save = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!draft) return;
+    const problem = missingPerson([draft], person.position);
+    if (problem) {
+      setError(problem.replace(`person ${person.position}`, 'this person'));
+      return;
+    }
+    void run(() => updatePermanentPerson(person.position, trimmed([draft])[0]));
+  };
+
+  const remove = () => {
+    if (window.confirm(`Remove ${name}? Their membership card will stop working.`)) {
+      void run(() => removePermanentPerson(person.position));
+    }
+  };
+
+  if (draft) {
+    return (
+      <li className="editing">
+        <form onSubmit={save} noValidate>
+          <NameFields id={id} value={draft} onChange={(patch) => setDraft({ ...draft, ...patch })} />
+          <div className="group">
+            <label htmlFor={`${id}-relation`}>Relation to primary member <span className="req">*</span></label>
+            <select id={`${id}-relation`} required value={draft.relation} onChange={(e) => setDraft({ ...draft, relation: e.target.value })}>
+              <option value="">Choose</option>
+              {RELATIONS.map((r) => <option key={r}>{r}</option>)}
+            </select>
+          </div>
+          {error && <div className="error" role="alert">{error}</div>}
+          <button type="submit" className="btn" disabled={saving}>{saving ? 'Saving…' : 'Save'}</button>
+          {' '}
+          <button type="button" className="linkbtn" onClick={() => { setDraft(null); setError(''); }}>Cancel</button>
+        </form>
+      </li>
+    );
+  }
+
+  return (
+    <li>
+      <span>{name} · {person.relation}</span>
+      <span className="acts">
+        <button type="button" className="linkbtn" disabled={saving} aria-label={`Update ${name}`}
+          onClick={() => setDraft({ first_name: person.first_name, last_name: person.last_name, relation: person.relation ?? '' })}>Update</button>
+        <button type="button" className="linkbtn" disabled={saving} aria-label={`Remove ${name}`} onClick={remove}>{saving ? 'Removing…' : 'Remove'}</button>
+      </span>
+      {error && <div className="error" role="alert">{error}</div>}
+    </li>
+  );
+}
+
 function PermanentMemberPanel({ mine, onChanged }: { mine: MyMemberships; onChanged: () => Promise<void> }) {
   const registered = mine.permanent_member_people;
   const room = PERMANENT_MAX_PEOPLE - 1 - registered.length;
-  const firstNumber = registered.length + 2;
+  const firstNumber = registered.length + 2; // labels only (Person 2, 3 ...); the server picks card numbers
   const [people, setPeople] = useState<PersonInput[]>([]);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
@@ -230,7 +306,11 @@ function PermanentMemberPanel({ mine, onChanged }: { mine: MyMemberships; onChan
       <p>You have every <b>Gold Celebrate</b> benefit, every year, for life. There is nothing to renew or pay.</p>
       <p>Your benefits cover up to <b>{PERMANENT_MAX_PEOPLE} people</b>, including you. Everyone must be registered by name.</p>
       {registered.length > 0 && (
-        <ul>{registered.map((p) => <li key={p.position}>{p.first_name} {p.last_name} · {p.relation}</li>)}</ul>
+        <ul className="regd">
+          {registered.map((p) => (
+            <RegisteredPersonRow key={p.position} person={p} onChanged={onChanged} />
+          ))}
+        </ul>
       )}
       {room > 0 && people.length === 0 && (
         <button type="button" className="btn" onClick={() => setPeople([EMPTY_PERSON])}>Register someone ({room} {room === 1 ? 'place' : 'places'} left)</button>
@@ -241,7 +321,7 @@ function PermanentMemberPanel({ mine, onChanged }: { mine: MyMemberships; onChan
           {people.length < room && (
             <p><button type="button" className="linkbtn" onClick={() => setPeople([...people, EMPTY_PERSON])}>+ Add another person</button></p>
           )}
-          <p>Please check the names. Registered people cannot be changed or replaced later.</p>
+          <p>Please check the names. You can update or remove people later.</p>
           {error && <div className="error" role="alert">{error}</div>}
           <button type="submit" className="btn" disabled={saving}>{saving ? 'Saving…' : `Register ${people.length === 1 ? '1 person' : `${people.length} people`}`}</button>
           {' '}
