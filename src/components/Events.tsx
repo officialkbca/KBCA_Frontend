@@ -1,6 +1,34 @@
 import useScrollReveal from '../hooks/useScrollReveal';
 import locationPinIcon from '../assets/location-pin.svg';
+import aarohLandscape from '../assets/aaroh-landscape.jpg';
+import aarohPortrait from '../assets/aaroh-portrait.jpg';
 import './Events.css';
+
+const AAROH_TICKETS_URL = 'https://link.district.in/DSTRKT/4l1jhx41';
+
+const AAROH_LINEUP = [
+  {
+    art: 'Sitar',
+    artist: 'Shri Subhranil Sarkar, Kolkata',
+    with: ['Tabla: Shri Harijit Singh Thakur, Hyderabad'],
+  },
+  {
+    art: 'Vocal',
+    artist: 'Smt Hemangi Bhagat Nene, Hyderabad',
+    with: [
+      'Tabla: Shri Harijit Singh Thakur, Hyderabad',
+      'Harmonium: Shri Rahul Deshpande, Hyderabad',
+    ],
+  },
+  {
+    art: 'Kathak Nritya',
+    artist: 'Smt Vibha Dubey, Hyderabad',
+    with: [
+      'Tabla: Shri Vivek Mishra, Mumbai',
+      'Vocal and harmonium: Shri Pushkraj Bhagwat, Mumbai',
+    ],
+  },
+];
 
 // Finished events, newest first. Move a card here once its date has passed.
 const PAST_EVENTS = [
@@ -49,7 +77,7 @@ const PAST_EVENTS = [
 ];
 
 export default function Events() {
-  const { refs, isVisible } = useScrollReveal(3);
+  const { refs, isVisible } = useScrollReveal(4);
 
   return (
     <section className="events" id="events">
@@ -147,11 +175,90 @@ export default function Events() {
               </span>
             </div>
           </div>
+          <div
+            className={`event-card reveal ${isVisible[2] ? 'visible' : ''}`}
+            ref={refs[2]}
+          >
+            <div className="event-card-header">
+              <div className="event-date-block">
+                <span className="event-month">February 2027</span>
+                <div className="event-day">12</div>
+              </div>
+              <a
+                href={AAROH_TICKETS_URL}
+                className="event-action-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Book Tickets
+              </a>
+            </div>
+            <picture className="event-poster">
+              <source media="(max-width: 600px)" srcSet={aarohPortrait} width={864} height={1152} />
+              <img
+                src={aarohLandscape}
+                width={1344}
+                height={756}
+                loading="lazy"
+                decoding="async"
+                alt="ĀROH, the annual Indian classical concert by KBCA: vocal by Smt Hemangi Bhagat Nene, sitar by Shri Subhranil Sarkar and Kathak by Smt Vibha Dubey. Friday 12 February 2027, 5:30 PM onwards, Rangbhoomi Spaces & Events."
+              />
+            </picture>
+            <div className="event-bengali-title">
+              আরোহ · The Annual Indian Classical Concert
+            </div>
+            <h3 className="event-title">
+              ĀROH – An Evening of Indian Classical Music
+            </h3>
+            <p className="event-desc">
+              In celebration of the timeless spirit of knowledge, music and
+              artistic expression, ĀROH is an evening dedicated to the rich
+              heritage of Indian classical music and dance. Experience an
+              exquisite confluence of classical vocals, sitar, tabla, harmonium
+              and classical dance, brought to life by accomplished artists in
+              an intimate setting. ĀROH celebrates the ascending journey of
+              artistic expression, bringing together connoisseurs, enthusiasts
+              and newer generations to experience the beauty of India's
+              classical traditions.
+            </p>
+            <div className="event-days-grid event-lineup">
+              {AAROH_LINEUP.map((item) => (
+                <div className="event-day-box" key={item.art}>
+                  <div className="event-day-label">{item.art}</div>
+                  <div className="event-lineup-artist">{item.artist}</div>
+                  <ul className="event-day-desc">
+                    {item.with.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <a
+              href={AAROH_TICKETS_URL}
+              className="event-tickets-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Tickets available on District →
+            </a>
+            <div className="event-meta">
+              <span>Fri, 12 Feb · 5:30 PM onwards</span>
+              <span>
+                <img
+                  src={locationPinIcon}
+                  alt=""
+                  style={{ width: '16px', height: '16px' }}
+                />
+                Venue: Rangbhoomi Spaces & Events
+              </span>
+            </div>
+          </div>
         </div>
 
         <details
-          className={`past-events reveal ${isVisible[2] ? 'visible' : ''}`}
-          ref={refs[2]}
+          className={`past-events reveal ${isVisible[3] ? 'visible' : ''}`}
+          ref={refs[3]}
         >
           <summary>
             <span className="past-events-title">Past Events</span>

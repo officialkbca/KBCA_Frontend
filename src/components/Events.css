@@ -328,6 +328,53 @@
   background: var(--gold-dim);
 }
 
+/* Event poster: landscape on wide screens, portrait on phones (see <picture> in Events.tsx) */
+.event-poster {
+  display: block;
+  margin: 0 0 22px;
+  border: 1px solid var(--border);
+}
+
+.event-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.event-lineup {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.event-lineup-artist {
+  font-size: 0.88rem;
+  color: var(--cream);
+  line-height: 1.45;
+  margin-bottom: 6px;
+}
+
+.event-lineup ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.event-lineup li + li {
+  margin-top: 4px;
+}
+
+.event-tickets-link {
+  align-self: flex-start;
+  font-size: 0.8rem;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-bottom: 24px;
+}
+
+.event-tickets-link:hover {
+  color: var(--cream);
+}
+
 @media (max-width: 960px) {
   .events-grid {
     grid-template-columns: 1fr;
@@ -384,7 +431,8 @@
     padding: 6px 11px;
   }
 
-  .event-days-grid {
+  .event-days-grid,
+  .event-lineup {
     grid-template-columns: 1fr;
   }
 }
