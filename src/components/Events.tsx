@@ -2,6 +2,7 @@ import useScrollReveal from '../hooks/useScrollReveal';
 import locationPinIcon from '../assets/location-pin.svg';
 import aarohLandscape from '../assets/aaroh-landscape.jpg';
 import aarohPortrait from '../assets/aaroh-portrait.jpg';
+import EventCalendar from './EventCalendar';
 import './Events.css';
 
 const AAROH_TICKETS_URL = 'https://link.district.in/DSTRKT/4l1jhx41';
@@ -91,12 +92,14 @@ export default function Events() {
             <h2>Events & Celebrations</h2>
           </div>
           <a
-            href="#"
+            href="#event-calendar"
             className="btn-ghost"
             style={{ fontSize: '0.78rem', padding: '11px 28px' }}
             onClick={(event) => {
               event.preventDefault();
-              alert('Coming soon');
+              document
+                .getElementById('event-calendar')
+                ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }}
           >
             View Calendar
@@ -255,6 +258,8 @@ export default function Events() {
             </div>
           </div>
         </div>
+
+        <EventCalendar />
 
         <details
           className={`past-events reveal ${isVisible[3] ? 'visible' : ''}`}
