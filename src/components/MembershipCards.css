@@ -1,0 +1,35 @@
+/* Digital membership cards, shown inside the membership page (.kbm) */
+.kbm .cards{scroll-margin-top:16px;margin-bottom:24px}
+.kbm .mcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.kbm .mcard{--fg:#13001f;--soft:rgba(19,0,31,.72);--line:rgba(19,0,31,.22);--seal:#13001f;
+  position:relative;overflow:hidden;width:100%;max-width:440px;min-height:236px;padding:18px 20px 16px;border-radius:18px;
+  display:flex;flex-direction:column;color:var(--fg);border:1px solid rgba(255,255,255,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 28px rgba(0,0,0,.45)}
+/* Light sweep across the metal */
+.kbm .mcard::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%)}
+.kbm .mcard>*{position:relative}
+.kbm .mcard p,.kbm .mcard dl,.kbm .mcard dd{margin:0}
+
+.kbm .mcard.bronze{background:linear-gradient(135deg,#f6d2ad 0%,#d3935f 50%,#ac6c3e 100%)}
+.kbm .mcard.silver{background:linear-gradient(135deg,#fff 0%,#d3d7de 50%,#a2a8b2 100%)}
+.kbm .mcard.gold{background:linear-gradient(135deg,#fbe9a6 0%,#dcb958 50%,#b48d31 100%)}
+.kbm .mcard.founding,.kbm .mcard.lifetime,.kbm .mcard.yearly,.kbm .mcard.yearly_individual{
+  --fg:#faf7f2;--soft:rgba(250,247,242,.78);--line:rgba(250,247,242,.25);--seal:transparent}
+.kbm .mcard.founding{background:linear-gradient(135deg,#4a1568 0%,#2a0a40 55%,#17002a 100%);border:2px solid #e0c36e}
+.kbm .mcard.lifetime{background:linear-gradient(135deg,#7a1f2b 0%,#4c0f1a 55%,#2b060d 100%);border:2px solid #e0c36e}
+.kbm .mcard.yearly,.kbm .mcard.yearly_individual{background:linear-gradient(135deg,#1f5f73 0%,#123f50 55%,#0a2733 100%);border-color:#7fb9c9}
+.kbm .mcard.founding .mcard-tier,.kbm .mcard.lifetime .mcard-tier{color:#f2d98a}
+
+.kbm .mcard-top{display:flex;align-items:center;gap:12px}
+.kbm .mcard-top img{flex:none;width:52px;height:52px;border-radius:50%;background:var(--seal)}
+.kbm .mcard-org{font:700 .86rem/1.3 Lato,sans-serif}
+.kbm .mcard-org small{display:block;font-size:.74rem;font-weight:400;color:var(--soft)}
+.kbm .mcard-tier{margin-top:12px!important;font:700 .84rem/1.2 Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.kbm .mcard-who{margin:auto 0;padding:10px 0}
+.kbm .mcard-name{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.85rem;line-height:1.1;overflow-wrap:anywhere}
+.kbm .mcard-role{font-size:.88rem;font-weight:500;color:var(--soft)}
+.kbm .mcard-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding-top:10px;border-top:1px solid var(--line)}
+.kbm .mcard-foot dt{font-size:.72rem;color:var(--soft)}
+.kbm .mcard-foot dd{font-size:.86rem;font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:385px){.kbm .mcard{padding:16px 14px 14px}.kbm .mcard-foot dd{font-size:.78rem}}

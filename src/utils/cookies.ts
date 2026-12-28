@@ -1,6 +1,7 @@
 /**
  * Utility functions for browser cookies in KBCA.
  */
+import type { Benefits } from './membership';
 
 export function setCookie(name: string, value: string, days = 30): void {
   if (typeof document === 'undefined') return;
@@ -90,6 +91,13 @@ export function setCookieConsent(consent: 'all' | 'essential' = 'all'): void {
   setCookie(CONSENT_COOKIE_KEY, consent, 365);
 }
 
+/** Is this person a member today? Falls back to the older fields if the back end doesn't send `membership`. */
+export function isActiveMember(user: Partial<CachedUserProfileInfo> | null | undefined): boolean {
+  if (!user) return false;
+  if (user.membership) return user.membership.is_active;
+  return Boolean(user.founding_member || user.yearly_membership || user.yearly_individual_membership || user.lifetime_membership);
+}
+
 /**
  * Full User Profile Info Cookie Caching
  */
@@ -106,6 +114,7 @@ export interface CachedUserProfileInfo {
   yearly_membership?: boolean;
   yearly_individual_membership?: boolean;
   lifetime_membership?: boolean;
+  membership?: Benefits | null;
   executive_role?: string | null;
 
   cached_at?: number;
@@ -125,6 +134,7 @@ export function saveUserInfoCookie(info: Partial<CachedUserProfileInfo>): void {
       yearly_membership: info.yearly_membership ?? existing.yearly_membership,
       yearly_individual_membership: info.yearly_individual_membership ?? existing.yearly_individual_membership,
       lifetime_membership: info.lifetime_membership ?? existing.lifetime_membership,
+      membership: info.membership !== undefined ? info.membership : (existing.membership ?? null),
       executive_role: info.executive_role !== undefined ? info.executive_role : (existing.executive_role ?? null),
       cached_at: Date.now(),
     };
