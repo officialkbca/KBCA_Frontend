@@ -130,6 +130,23 @@ const ALLOWED_TABLES: Record<string, string> = {
   'member directory': 'members',
 };
 
+// One pool per warm function instance, reused across requests. Opening a new database
+// connection (TCP and TLS) for every request added several round trips to each load.
+let sharedPool: Pool | null = null;
+const getPool = (dbUrl: string): Pool => {
+  if (!sharedPool) {
+    sharedPool = new Pool({
+      connectionString: dbUrl,
+      ssl: getSslConfig(),
+      max: 3,
+      idleTimeoutMillis: 60_000,
+    });
+    // A dropped idle connection must not crash the function; the pool replaces it.
+    sharedPool.on('error', () => {});
+  }
+  return sharedPool;
+};
+
 export default async function handler(req: any, res: any) {
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
@@ -141,10 +158,7 @@ export default async function handler(req: any, res: any) {
     return res.status(500).json({ error: 'Missing database configuration.' });
   }
 
-  const pool = new Pool({
-    connectionString: dbUrl,
-    ssl: getSslConfig(),
-  });
+  const pool = getPool(dbUrl);
 
   try {
     // ── Enforce Authentication & Founding Member Authorization ──
@@ -379,7 +393,5 @@ export default async function handler(req: any, res: any) {
       error: 'Unable to query the dashboard table.',
       details: error?.message || 'Database error',
     });
-  } finally {
-    await pool.end();
   }
 }

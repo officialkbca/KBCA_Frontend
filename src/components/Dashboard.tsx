@@ -806,14 +806,15 @@ export default function Dashboard() {
     return () => { cancelled = true; };
   }, []);
 
-  // Load on ready or table switch
+  // Load on open or table switch. This runs alongside the access check above rather than
+  // after it: the data endpoints check founding membership themselves, and waiting for /me
+  // first made every visit to the dashboard take two slow round trips instead of one.
   useEffect(() => {
-    if (accessState !== 'ready') return;
     setSortColumn(null);
     setActiveFilters([]);
     setSearchTerm('');
     void loadData(activeTable);
-  }, [accessState, activeTable, loadData]);
+  }, [activeTable, loadData]);
 
   // Auto-refresh timer
   useEffect(() => {
