@@ -376,6 +376,33 @@
   border-color: #1a73e8;
 }
 
+/* Home: opens the main website in a new tab */
+.dashboard-home-link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #dadce0;
+  color: #5f6368;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.dashboard-home-link:hover {
+  background: #e8f0fe;
+  color: #1967d2;
+  border-color: #1a73e8;
+}
+
+.dashboard-home-link:focus-visible {
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+}
+
 /* Auto-refresh controls */
 .dashboard-refresh-row {
   display: flex;

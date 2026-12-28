@@ -1018,6 +1018,21 @@ export default function Dashboard() {
       <aside className="dashboard-sidebar">
         <div className="dashboard-sidebar-top">
 
+          <a
+            className="dashboard-home-link"
+            href="https://kbcahyd.co.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Home: open kbcahyd.co.in in a new tab"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5" />
+              <path d="M5 9.5V21h14V9.5" />
+              <path d="M10 21v-6h4v6" />
+            </svg>
+            Home
+          </a>
+
           <div>
             <p className="dashboard-eyebrow">Admin Dashboard</p>
             <h1>Member Insights</h1>
