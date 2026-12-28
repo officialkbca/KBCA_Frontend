@@ -36,7 +36,7 @@ const EVENTS: CalendarEvent[] = [
   },
   { id: 'poila-boishakh', start: '2027-04-17', title: 'Poila Boishakh Celebration', bengali: 'পয়লা বৈশাখ', status: 'proposed' },
   { id: 'robibaar-feast', start: '2027-06-13', title: 'Robibaar Feast', bengali: 'রবিবার', status: 'proposed' },
-  { id: 'pre-pujo-meet', start: '2027-09-12', title: 'Pre-Pujo Meet', bengali: 'পুজোর আগে মিলন', status: 'proposed' },
+  { id: 'pre-pujo-meet', start: '2027-09-12', title: 'Pre-Pujo Meet', bengali: 'প্রাক পুজো বৈঠক', status: 'proposed' },
   { id: 'durga-puja', start: '2027-10-05', end: '2027-10-10', title: 'Durga Puja 2027', bengali: 'দুর্গাপূজা', status: 'festival' },
   { id: 'lokkhi-puja', start: '2027-10-14', title: 'Kojagari Lokkhi Puja', bengali: 'কোজাগরী লক্ষ্মীপূজা', status: 'festival' },
   { id: 'bijoya', start: '2027-11-21', title: 'Bijoya Sammilani', bengali: 'বিজয়া সম্মিলনী', status: 'proposed' },
