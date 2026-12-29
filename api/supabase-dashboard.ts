@@ -198,37 +198,41 @@ export default async function handler(req: any, res: any) {
     let query = '';
 
     if (mappedTable === 'members') {
-      // Members directory — limited, member-facing fields only
+      // Members directory: one row per membership held, every type, member-facing fields only.
+      // The column order here is the order the dashboard shows.
       query = `
+        WITH held AS (
+          SELECT 1 AS rank, 'Founding' AS kind, user_id, NULL::date AS starts_on, 'Lifetime' AS ends_on
+            FROM founding_members
+          UNION ALL
+          SELECT 2, 'Lifetime', user_id, membership_start_date::date, 'Lifetime'
+            FROM lifetime_members
+          UNION ALL
+          SELECT
+            CASE p.tier WHEN 'gold' THEN 3 WHEN 'silver' THEN 4 ELSE 5 END,
+            CASE p.tier WHEN 'gold' THEN 'Gold Celebrate' WHEN 'silver' THEN 'Silver Participate' ELSE 'Bronze Belong' END,
+            ms.user_id, ms.starts_on, to_char(ms.ends_on, 'DD Mon YYYY')
+            FROM memberships ms
+            JOIN membership_plans p ON p.id = ms.plan_id
+           WHERE ms.status = 'active'
+          UNION ALL
+          SELECT 6, 'Yearly', user_id, membership_start_date::date, '31 Aug 2027'
+            FROM yearly_members
+          UNION ALL
+          SELECT 7, 'Yearly Individual', user_id, membership_start_date::date, '31 Aug 2027'
+            FROM yearly_individual_members
+        )
         SELECT
+          h.kind AS "Membership Type",
           u.full_name AS "Member Name",
-          CASE
-            WHEN lm.id IS NOT NULL THEN 'Lifetime'
-            WHEN fm.id IS NOT NULL THEN 'Founding'
-            WHEN ym.id IS NOT NULL THEN 'Yearly'
-            WHEN yim.id IS NOT NULL THEN 'Yearly Individual'
-            ELSE 'Member'
-          END AS "Membership Type",
-          u.email AS "Email Id",
           u.phone AS "Phone Number",
-          u.address AS "Address",
-          CASE
-            WHEN COALESCE(lm.membership_start_date, ym.membership_start_date, yim.membership_start_date) IS NOT NULL
-              THEN to_char(COALESCE(lm.membership_start_date, ym.membership_start_date, yim.membership_start_date), 'DD Mon YYYY')
-            ELSE '—'
-          END AS "Membership Start Date",
-          CASE
-            WHEN lm.id IS NOT NULL OR fm.id IS NOT NULL THEN 'Lifetime'
-            WHEN ym.id IS NOT NULL OR yim.id IS NOT NULL THEN '31 Aug 2027'
-            ELSE '—'
-          END AS "Membership End Date"
-        FROM users u
-        LEFT JOIN founding_members fm ON u.id = fm.user_id
-        LEFT JOIN yearly_members ym ON u.id = ym.user_id
-        LEFT JOIN yearly_individual_members yim ON u.id = yim.user_id
-        LEFT JOIN lifetime_members lm ON u.id = lm.user_id
-        WHERE fm.id IS NOT NULL OR ym.id IS NOT NULL OR yim.id IS NOT NULL OR lm.id IS NOT NULL
-        ORDER BY u.full_name ASC
+          u.email AS "Email Id",
+          COALESCE(to_char(h.starts_on, 'DD Mon YYYY'), '—') AS "Membership Start Date",
+          h.ends_on AS "Membership End Date",
+          u.address AS "Address"
+        FROM held h
+        JOIN users u ON u.id = h.user_id
+        ORDER BY h.rank, u.full_name ASC
         LIMIT 1000
       `;
     } else if (mappedTable === 'profiles') {
