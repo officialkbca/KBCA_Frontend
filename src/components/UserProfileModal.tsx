@@ -10,6 +10,7 @@ import { Benefits, formatDate } from '../utils/membership';
 import { formatBijoyaCurrySummary } from '../utils/bijoya';
 import { CHADUIBHATI_VENUE_MAP_URL, formatChaduibhatiCurrySummary } from '../utils/chaduibhati';
 import { buildQrCodeUrl } from '../utils/cashfree';
+import MyBenefits from './MyBenefits';
 
 interface UserProfileModalProps {
   isOpen: boolean;
@@ -53,7 +54,7 @@ interface UserProfile {
   chaduibhati_code?: string | null;
 }
 
-type Tab = 'info' | 'bookings' | 'notifications';
+type Tab = 'info' | 'benefits' | 'bookings' | 'notifications';
 
 const tabStyle = (active: boolean): React.CSSProperties => ({
   flex: 1,
@@ -313,6 +314,20 @@ export default function UserProfileModal({ isOpen, onClose, onLogout, onOpenMemb
               </span>
             </button>
 
+            {/* Benefits */}
+            <button style={tabStyle(activeTab === 'benefits')} onClick={() => setActiveTab('benefits')}>
+              <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px' }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="20 12 20 22 4 22 4 12" />
+                  <rect x="2" y="7" width="20" height="5" />
+                  <line x1="12" y1="22" x2="12" y2="7" />
+                  <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+                  <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+                </svg>
+                Benefits
+              </span>
+            </button>
+
             {/* Bookings */}
             <button style={tabStyle(activeTab === 'bookings')} onClick={() => setActiveTab('bookings')}>
               <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px' }}>
@@ -541,6 +556,11 @@ export default function UserProfileModal({ isOpen, onClose, onLogout, onOpenMemb
                     )}
                   </div>
                 </div>
+              )}
+
+              {/* BENEFITS TAB */}
+              {activeTab === 'benefits' && (
+                <MyBenefits profile={profile} onBecomeMember={() => { onClose(); onOpenMembershipRegistration(); }} />
               )}
 
               {/* BOOKINGS TAB */}
