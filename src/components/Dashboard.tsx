@@ -21,7 +21,7 @@ const PAGE_SIZE = 25;
 const YEARLY_RATE = 3000;
 const YEARLY_INDIVIDUAL_RATE = 1000;
 const LIFETIME_RATE = 10000;
-const KNOWN_TABLES = ['profiles', 'Members', 'Adhibas', 'Robibaar', 'Donate', 'Saraswati Donate', 'Bijoya Registration', 'Chaduibhati Registration', 'Haat-e-Khori', 'Devi Interaction'];
+const KNOWN_TABLES = ['profiles', 'Members', 'Saraswati Donate', 'Haat-e-Khori'];
 const REFRESH_OPTIONS = [
   { label: 'Off', value: 0 },
   { label: '30 s', value: 30 },
