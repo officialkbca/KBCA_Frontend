@@ -2,7 +2,7 @@ import useScrollReveal from '../hooks/useScrollReveal';
 import './About.css';
 
 export default function About() {
-  const { refs, isVisible } = useScrollReveal(2);
+  const { refs, isVisible } = useScrollReveal(1);
 
   return (
     <section className="about" id="about">
@@ -39,25 +39,6 @@ export default function About() {
               <a href="#team" className="btn-ghost" style={{ fontSize: '0.78rem', padding: '11px 28px' }}>
                 Meet the Founders
               </a>
-            </div>
-          </div>
-          <div
-            className={`about-visual reveal reveal-delay-2 ${
-              isVisible[1] ? 'visible' : ''
-            }`}
-            ref={refs[1]}
-          >
-            <div className="tagore-quote-block">
-              <div className="gold-accent-line"></div>
-              <div className="tagore-bengali-quote">
-                যদি তোর ডাক শুনে কেউ না আসে
-              </div>
-              <div className="tagore-quote-text">
-                "If no one responds to your call, then walk alone, O my soul."
-              </div>
-              <div className="tagore-attr">
-                — রবীন্দ্রনাথ ঠাকুর · Rabindranath Tagore
-              </div>
             </div>
           </div>
         </div>

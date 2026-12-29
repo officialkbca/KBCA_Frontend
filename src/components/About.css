@@ -20,9 +20,8 @@
 
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 100px;
-  align-items: center;
+  grid-template-columns: 1fr;
+  max-width: 760px;
 }
 
 .about-text h2 {
