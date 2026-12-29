@@ -224,6 +224,11 @@ export default async function handler(req: any, res: any) {
         )
         SELECT
           h.kind AS "Membership Type",
+          CASE
+            WHEN h.kind IN ('Founding', 'Lifetime', 'Gold Celebrate') THEN 'Gold'
+            WHEN h.kind IN ('Yearly', 'Yearly Individual', 'Silver Participate') THEN 'Silver'
+            ELSE 'Bronze'
+          END AS "Benefit Category",
           u.full_name AS "Member Name",
           u.phone AS "Phone Number",
           u.email AS "Email Id",

@@ -1,0 +1,100 @@
+/* My Benefits tab in the profile window: plain text, normal sizes. */
+.mb {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--cream);
+  text-align: left;
+}
+
+.mb-summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mb-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(250, 247, 242, 0.5);
+  align-self: center;
+}
+
+.mb-value {
+  font-size: 0.95rem;
+}
+
+.mb-tier {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.mb-voting {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  border-radius: 8px;
+}
+
+.mb-voting h4 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  color: var(--gold);
+}
+
+.mb-voting p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: rgba(250, 247, 242, 0.8);
+}
+
+.mb-heading {
+  margin: 24px 0 4px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.mb-group h4 {
+  margin: 14px 0 6px;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.mb-group ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.mb-group li {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(250, 247, 242, 0.8);
+}
+
+.mb-note {
+  margin-top: 22px;
+  font-size: 0.8rem;
+  color: rgba(250, 247, 242, 0.5);
+}
+
+.mb-note a {
+  color: var(--gold);
+}
+
+.mb-empty {
+  text-align: center;
+  padding: 40px 0;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.mb-empty p {
+  color: rgba(250, 247, 242, 0.6);
+  font-size: 0.88rem;
+  margin-bottom: 14px;
+}
