@@ -45,6 +45,24 @@
   margin-bottom: 20px;
 }
 
+.about-text p.story-line {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: var(--gold);
+}
+
+.about-text p.story-signoff {
+  margin-top: 32px;
+  color: rgba(250, 247, 242, 0.75);
+}
+
+.about-text p.story-signoff strong {
+  color: var(--cream);
+  font-weight: 500;
+}
+
 .about-visual {
   position: relative;
   height: 500px;
