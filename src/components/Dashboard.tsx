@@ -113,13 +113,17 @@ const parseDateValue = (value: unknown): number | null => {
   return null;
 };
 
-const getVisibleColumns = (records: DashboardRecord[]): string[] => {
+// Tables whose columns are already in the order to show, as the server sends them.
+const SERVER_ORDERED_TABLES = ['Members'];
+
+const getVisibleColumns = (records: DashboardRecord[], keepOrder = false): string[] => {
   const discovered = Array.from(
     new Set(records.flatMap((r) => Object.keys(r))),
   );
   const cols = discovered.filter(
     (col) => !HIDDEN_COLUMNS.includes(col.toLowerCase()),
   );
+  if (keepOrder) return cols;
   const normalizedMap = new Map(
     cols.map((col) => [normalizeColumnKey(col), col]),
   );
@@ -238,6 +242,22 @@ export function computeKpis(records: DashboardRecord[], activeTable: string) {
   const totalKidsOlder = records.reduce((s, r) => s + Number(r.registered_children_6_12 ?? 0), 0);
   const totalKidsUnder = records.reduce((s, r) => s + Number(r.registered_children_under_6 ?? r['reg children'] ?? 0), 0);
   const totalAttendees = totalAdults + totalKidsOlder + totalKidsUnder;
+
+  if (activeTable === 'Members') {
+    const ofType = (...types: string[]) =>
+      records.filter((r) => types.includes(String(r['Membership Type'] ?? ''))).length;
+    return [
+      { label: 'Total Memberships', value: records.length, color: '#1a73e8', subtitle: 'One row per membership' },
+      { label: 'Founding & Lifetime', value: ofType('Founding', 'Lifetime'), color: '#8e24aa' },
+      {
+        label: '2026-27 Memberships',
+        value: ofType('Gold Celebrate', 'Silver Participate', 'Bronze Belong'),
+        color: '#c9a84c',
+        subtitle: `Gold ${ofType('Gold Celebrate')} · Silver ${ofType('Silver Participate')} · Bronze ${ofType('Bronze Belong')}`,
+      },
+      { label: 'Yearly (older plans)', value: ofType('Yearly', 'Yearly Individual'), color: '#34a853' },
+    ];
+  }
 
   if (activeTable === 'Adhibas') {
     const totalAttended = records.filter(
@@ -775,7 +795,7 @@ export default function Dashboard() {
         const payload: unknown = await response.json();
         nextRecords = Array.isArray(payload) ? payload : [];
       }
-      const columns = getVisibleColumns(nextRecords);
+      const columns = getVisibleColumns(nextRecords, SERVER_ORDERED_TABLES.includes(table));
       setRecords(nextRecords);
       setAllColumns(columns);
       setColumnOrder(columns);
