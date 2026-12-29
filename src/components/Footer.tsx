@@ -194,7 +194,7 @@ export default function Footer({ isLoggedIn, onOpenMembership, onOpenProfile, hi
                 <span>Instagram</span>
               </a>
               <a
-                href="mailto:support@kbcahyd.co.in"
+                href="mailto:support@kbcahyd.co.in?cc=officialkbca@gmail.com"
                 className="social-icon"
                 aria-label="Email"
               >
@@ -208,7 +208,7 @@ export default function Footer({ isLoggedIn, onOpenMembership, onOpenProfile, hi
           <div className="footer-copy">
             © 2026 Kondapur Bengali Cultural Association ·
             <a
-              href="mailto:support@kbcahyd.co.in"
+              href="mailto:support@kbcahyd.co.in?cc=officialkbca@gmail.com"
               style={{
                 color: 'inherit',
                 textDecoration: 'none',
