@@ -25,6 +25,7 @@ import { useCurrentUser } from './hooks/useCurrentUser';
 // Loaded on demand: the page brings its own styles, fonts and policy text.
 const Membership = lazy(() => import('./components/Membership'));
 const MembershipPolicy = lazy(() => import('./components/Membership').then((m) => ({ default: m.MembershipPolicy })));
+const HaateKhori = lazy(() => import('./components/HaateKhori'));
 
 interface AppProps {
   googleClientId?: string;
@@ -142,6 +143,7 @@ function App({ googleClientId }: AppProps = {}) {
   const isDonatePage = currentPath === '/donate' || currentPath === '/donate/success';
   const isBijoyaPage = currentPath === '/bijoya' || currentPath === '/bijoya/' || currentPath === '/bijoya-sammilani' || currentPath === '/bijoya-sammilani/';
   const isChaduibhatiPage = currentPath === '/chaduibhati' || currentPath === '/chaduibhati/';
+  const isHaateKhoriPage = ['/haate-khori', '/haate-khori/', '/haate_khori', '/haate_khori/'].includes(currentPath);
 
   const renderModals = () => (
     <>
@@ -256,6 +258,19 @@ function App({ googleClientId }: AppProps = {}) {
 
   if (isPolicyPage) {
     return <Suspense fallback={null}><MembershipPolicy /></Suspense>;
+  }
+
+  if (isHaateKhoriPage) {
+    return (
+      <div className={`app-wrapper ${showLoginModal || showProfileModal ? 'member-panel-open' : ''}`}>
+        <div className="app-main">
+          <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
+            <HaateKhori userName={userName} userEmail={userEmail} userPhone={userPhone} />
+          </Suspense>
+        </div>
+        {renderModals()}
+      </div>
+    );
   }
 
   if (isMembershipPage) {

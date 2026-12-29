@@ -144,6 +144,9 @@ export default function Events() {
                   their beautiful first steps into the world of letters and
                   learning.
                 </div>
+                <a href="/haate-khori" className="event-day-link">
+                  Book a seat · ₹351 per child →
+                </a>
               </div>
               <div className="event-day-box">
                 <div className="event-day-label">Bhog & Prasad</div>
