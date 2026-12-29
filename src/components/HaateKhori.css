@@ -1,0 +1,53 @@
+/* Haat-e-Khori booking page. Builds on the membership page's .kbm styles. */
+.kbm.hk .page{padding-bottom:56px}
+.kbm.hk .container{max-width:1000px}
+
+.kbm .hk-head{display:flex;align-items:center;gap:24px;margin:6px 0 26px}
+.kbm .hk-head .logo img{width:120px;height:120px}
+.kbm .hk-head h1{margin-bottom:8px}
+.kbm .hk-head .bn{font-size:1.05rem}
+
+.kbm .hk-grid{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.4fr);gap:22px;align-items:start}
+
+.kbm .hk-facts{border:1px solid var(--border);border-radius:18px;padding:6px 20px;background:rgba(255,255,255,.03);position:sticky;top:20px}
+.kbm .hk-facts dl{margin:0}
+.kbm .hk-facts dl>div{padding:14px 0;border-bottom:1px solid rgba(201,168,76,.14)}
+.kbm .hk-facts dl>div:last-child{border:0}
+.kbm .hk-facts dt{font-family:Lato,sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
+.kbm .hk-facts dd{margin:0;color:var(--cream);font-size:1rem;line-height:1.45}
+.kbm .hk-facts dd span{color:var(--muted);font-size:.9rem}
+
+.kbm .hk-form{border:1px solid var(--border);border-radius:18px;padding:22px 22px 24px;background:var(--ink-2)}
+.kbm .hk-form h2{font-family:"Cormorant Garamond",serif;font-size:1.9rem;font-weight:600;color:var(--gold);margin:0 0 4px;line-height:1.1}
+.kbm .hk-form h3{font-family:Lato,sans-serif;font-size:.95rem;font-weight:700;color:#fff;margin:20px 0 12px}
+
+.kbm .hk-child-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.kbm .hk-child-head h4{margin:0}
+.kbm .hk-child-row{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:12px}
+.kbm .hk-remove{all:unset;cursor:pointer;color:var(--gold-light);font-size:.88rem;text-decoration:underline;text-underline-offset:3px;padding:4px 2px}
+.kbm .hk-add{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;padding:12px;border:1px dashed var(--gold);border-radius:10px;color:var(--gold-light);font-weight:500;font-size:.95rem}
+.kbm .hk-add:hover{background:rgba(201,168,76,.08)}
+.kbm .hk-remove:focus-visible,.kbm .hk-add:focus-visible{outline:2px solid var(--basanti);outline-offset:3px}
+
+.kbm .hk-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:20px 0 6px;padding:14px 0 0;border-top:1px solid var(--border);color:var(--muted)}
+.kbm .hk-total strong{font-family:"Cormorant Garamond",serif;font-size:2rem;font-weight:700;color:var(--cream);line-height:1}
+.kbm .hk-note{margin:0 0 16px;color:var(--muted);font-size:.9rem}
+.kbm .hk-email{color:var(--cream);font-weight:500;overflow-wrap:anywhere}
+.kbm .hk-ref{overflow-wrap:anywhere}
+.kbm .hk-nw{white-space:nowrap}
+.kbm.hk .success .btn{max-width:320px;margin:8px auto 0}
+
+@media (max-width:820px){
+  .kbm .hk-grid{grid-template-columns:minmax(0,1fr)}
+  .kbm .hk-facts{position:static}
+}
+@media (max-width:560px){
+  .kbm .hk-head{flex-direction:column;text-align:center;gap:10px;margin-bottom:20px}
+  .kbm .hk-head .logo img{width:96px;height:96px}
+  .kbm.hk .hk-head .lead{display:block;margin:0 auto;font-size:.95rem}
+  .kbm.hk .hk-head h1{font-size:2.2rem}
+  .kbm.hk .hk-head .bn{font-size:1rem}
+  .kbm.hk .row{grid-template-columns:minmax(0,1fr);gap:0}
+  .kbm .hk-child-row{grid-template-columns:minmax(0,1fr);gap:0}
+  .kbm .hk-form{padding:18px 16px 20px}
+}

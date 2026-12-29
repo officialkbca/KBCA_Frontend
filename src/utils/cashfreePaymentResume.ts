@@ -1,4 +1,4 @@
-export type CashfreePaymentFlow = 'membership' | 'membership_2027' | 'donate' | 'donate_modal' | 'bijoya' | 'chaduibhati';
+export type CashfreePaymentFlow = 'membership' | 'membership_2027' | 'donate' | 'donate_modal' | 'bijoya' | 'chaduibhati' | 'haate_khori';
 
 export interface PendingCashfreePayment {
   flow: CashfreePaymentFlow;

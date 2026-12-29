@@ -212,6 +212,21 @@
   line-height: 1.5;
 }
 
+.event-day-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--gold);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.event-day-link:hover,
+.event-day-link:focus-visible {
+  color: var(--gold-light);
+}
+
 /* Past events archive */
 .past-events {
   margin-top: 28px;

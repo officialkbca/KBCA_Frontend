@@ -125,6 +125,9 @@ const ALLOWED_TABLES: Record<string, string> = {
   chaduibhati: 'chaduibhati',
   'chaduibhati registration': 'chaduibhati',
   chaduibhati_registrations: 'chaduibhati',
+  'haat-e-khori': 'haate_khori',
+  haate_khori: 'haate_khori',
+  haate_khori_bookings: 'haate_khori',
   cashfree_orders: 'cashfree_orders',
   members: 'members',
   'member directory': 'members',
@@ -343,6 +346,28 @@ export default async function handler(req: any, res: any) {
         FROM chaduibhati_registrations cr
         LEFT JOIN users u ON cr.user_id = u.id
         ORDER BY cr.id DESC
+        LIMIT 1000
+      `;
+    } else if (mappedTable === 'haate_khori') {
+      // Paid bookings only, one row per family, so the collection adds up correctly.
+      query = `
+        SELECT
+          b.parent_name AS parent,
+          b.email,
+          b.phone,
+          b.children_count AS children,
+          (
+            SELECT string_agg(c.name || ' (' || c.age || ' yrs)', ', ' ORDER BY c.position)
+            FROM haate_khori_children c
+            WHERE c.booking_id = b.id
+          ) AS "children names",
+          b.amount,
+          b.attended AS attendance,
+          b.cashfree_order_id,
+          b.created_at
+        FROM haate_khori_bookings b
+        WHERE b.status = 'Success'
+        ORDER BY b.id DESC
         LIMIT 1000
       `;
     } else if (mappedTable === 'donate') {

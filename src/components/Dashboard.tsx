@@ -21,7 +21,7 @@ const PAGE_SIZE = 25;
 const YEARLY_RATE = 3000;
 const YEARLY_INDIVIDUAL_RATE = 1000;
 const LIFETIME_RATE = 10000;
-const KNOWN_TABLES = ['profiles', 'Members', 'Adhibas', 'Robibaar', 'Donate', 'Saraswati Donate', 'Bijoya Registration', 'Chaduibhati Registration', 'Devi Interaction'];
+const KNOWN_TABLES = ['profiles', 'Members', 'Adhibas', 'Robibaar', 'Donate', 'Saraswati Donate', 'Bijoya Registration', 'Chaduibhati Registration', 'Haat-e-Khori', 'Devi Interaction'];
 const REFRESH_OPTIONS = [
   { label: 'Off', value: 0 },
   { label: '30 s', value: 30 },
@@ -397,6 +397,21 @@ export function computeKpis(records: DashboardRecord[], activeTable: string) {
         value: `₹${totalRevenue.toLocaleString('en-IN')}`,
         color: '#0f9d58',
         subtitle: records.length > 0 ? `${totalAttended}/${records.length} checked in` : undefined,
+      },
+    ] as Array<{ label: string; value: string | number; color: string; subtitle?: string }>;
+  }
+
+  if (activeTable === 'Haat-e-Khori') {
+    const children = records.reduce((s, r) => s + Number(r.children ?? 0), 0);
+    const checkedIn = records.filter((r) => Boolean(r.attendance)).length;
+    return [
+      { label: 'Bookings', value: records.length, color: '#1a73e8' },
+      { label: 'Children Booked', value: children, color: '#34a853', subtitle: 'Up to 10 seats' },
+      {
+        label: 'Haat-e-Khori Collection',
+        value: `₹${totalRevenue.toLocaleString('en-IN')}`,
+        color: '#0f9d58',
+        subtitle: records.length > 0 ? `${checkedIn}/${records.length} checked in` : undefined,
       },
     ] as Array<{ label: string; value: string | number; color: string; subtitle?: string }>;
   }
