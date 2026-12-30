@@ -149,7 +149,8 @@ export default function HaateKhori({ userName, userEmail, userPhone }: Props) {
                     <div>
                       <dt>Seats</dt>
                       <dd>
-                        {offline ? `Up to ${data.capacity} children` : soldOut ? 'All seats are booked'
+                        {!info ? 'Checking seats…'
+                          : offline ? `Up to ${data.capacity} children` : soldOut ? 'All seats are booked'
                           : `${data.seats_left} of ${data.capacity} left`}
                       </dd>
                     </div>
