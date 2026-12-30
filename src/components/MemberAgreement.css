@@ -1,0 +1,108 @@
+/* Member Agreement pop-up. Builds on the policy dialog styles in Membership.css (.kbm .pol). */
+.kbm.agr .overlay {
+  z-index: 3000; /* above the navigation, cookie notice and other pop-ups */
+}
+
+.kbm.agr .modal.pol {
+  max-width: 760px;
+}
+
+.kbm.agr .phead {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.kbm.agr .phead p {
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.kbm.agr .agr-terms li {
+  margin-bottom: 10px;
+  line-height: 1.55;
+}
+
+.kbm.agr .agr-policy > section:first-child {
+  border-top: 1px solid rgba(201, 168, 76, 0.14);
+}
+
+.kbm.agr .agr-foot {
+  flex: none;
+  padding: 14px 24px 18px;
+  border-top: 1px solid var(--border);
+}
+
+.kbm.agr .agr-hint {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: var(--gold);
+}
+
+.kbm.agr .agr-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.kbm.agr .agr-check input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex: none;
+  accent-color: var(--gold);
+}
+
+.kbm.agr .agr-check.off {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.kbm.agr .agr-error {
+  margin: 10px 0 0;
+  color: #e05a5a;
+  font-size: 0.88rem;
+}
+
+.kbm.agr .agr-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.kbm.agr .agr-actions .sbtn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 560px) {
+  .kbm.agr .overlay {
+    padding: 8px;
+  }
+
+  .kbm.agr .modal.pol {
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+
+  .kbm.agr .phead,
+  .kbm.agr .pbody,
+  .kbm.agr .agr-foot {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .kbm.agr .agr-actions .sbtn {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+.kbm.agr .agr-actions .sbtn:not(.go) {
+  border: 1px solid var(--border);
+  color: var(--cream);
+}

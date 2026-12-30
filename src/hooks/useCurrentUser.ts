@@ -31,6 +31,8 @@ export function useCurrentUser() {
   const [executiveRole, setExecutiveRole] = useState<string | null>(() => cachedUser?.executive_role || null);
   const [hasBijoyaRegistration, setHasBijoyaRegistration] = useState(false);
   const [hasChaduibhatiRegistration, setHasChaduibhatiRegistration] = useState(false);
+  // True while an active member still has to accept the Member Agreement (set by /me)
+  const [agreementRequired, setAgreementRequired] = useState(false);
 
   const [refreshTrigger, setRefreshTrigger] = useState(0);
   const refreshUser = useCallback(() => setRefreshTrigger(t => t + 1), []);
@@ -82,6 +84,7 @@ export function useCurrentUser() {
           setExecutiveRole(data.executive_role || null);
           setHasBijoyaRegistration(!!data.bijoya_registration_status);
           setHasChaduibhatiRegistration(!!data.chaduibhati_registration_status);
+          setAgreementRequired(Boolean(data.agreement_required));
         })
         .catch(() => {
           // Silently ignore — user will see the stale UI on re-login
@@ -100,6 +103,7 @@ export function useCurrentUser() {
       setExecutiveRole(null);
       setHasBijoyaRegistration(false);
       setHasChaduibhatiRegistration(false);
+      setAgreementRequired(false);
     }
   }, [refreshTrigger]);
 
@@ -119,6 +123,7 @@ export function useCurrentUser() {
     setIsMember(false);
     setExecutiveRole(null);
     setHasBijoyaRegistration(false);
+    setAgreementRequired(false);
   }, []);
 
   useEffect(() => {
@@ -141,6 +146,7 @@ export function useCurrentUser() {
     executiveRole,
     hasBijoyaRegistration,
     hasChaduibhatiRegistration,
+    agreementRequired,
     refreshUser,
     handleLogout
   };
