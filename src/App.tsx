@@ -26,6 +26,7 @@ import { useCurrentUser } from './hooks/useCurrentUser';
 const Membership = lazy(() => import('./components/Membership'));
 const MembershipPolicy = lazy(() => import('./components/Membership').then((m) => ({ default: m.MembershipPolicy })));
 const HaateKhori = lazy(() => import('./components/HaateKhori'));
+const MemberAgreement = lazy(() => import('./components/MemberAgreement'));
 
 interface AppProps {
   googleClientId?: string;
@@ -62,6 +63,7 @@ function App({ googleClientId }: AppProps = {}) {
     userPicture,
     isMember,
     executiveRole,
+    agreementRequired,
     refreshUser,
     handleLogout
   } = useCurrentUser();
@@ -181,6 +183,12 @@ function App({ googleClientId }: AppProps = {}) {
         onClose={() => setShowDonateModal(false)}
       />
       <CookieBanner />
+      {/* Every active member accepts the Member Agreement once. Not on the policy page, which they may want to read in full. */}
+      {isLoggedIn && agreementRequired && !isPolicyPage && (
+        <Suspense fallback={null}>
+          <MemberAgreement userName={userName} onAccepted={refreshUser} onLogout={onLogout} />
+        </Suspense>
+      )}
     </>
   );
 

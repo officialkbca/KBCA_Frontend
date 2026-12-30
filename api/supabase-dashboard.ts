@@ -234,9 +234,12 @@ export default async function handler(req: any, res: any) {
           u.email AS "Email Id",
           COALESCE(to_char(h.starts_on, 'DD Mon YYYY'), '—') AS "Membership Start Date",
           h.ends_on AS "Membership End Date",
-          u.address AS "Address"
+          u.address AS "Address",
+          COALESCE(to_char(ma.accepted_at AT TIME ZONE 'Asia/Kolkata', 'DD Mon YYYY, HH24:MI'), 'Pending') AS "Agreement Accepted"
         FROM held h
         JOIN users u ON u.id = h.user_id
+        -- Keep the version in step with src/content/memberAgreement.ts
+        LEFT JOIN member_agreements ma ON ma.user_id = u.id AND ma.version = '2027-1'
         ORDER BY h.rank, u.full_name ASC
         LIMIT 1000
       `;
