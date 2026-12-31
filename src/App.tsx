@@ -21,11 +21,13 @@ import { ChaduibhatiRegistrationModal } from './components/ChaduibhatiRegistrati
 import TodoBoard from './components/TodoBoard';
 import CookieBanner from './components/CookieBanner';
 import { useCurrentUser } from './hooks/useCurrentUser';
+import { HAATE_KHORI_PATHS, prefetchHaateKhori } from './utils/haateKhori';
 
 // Loaded on demand: the page brings its own styles, fonts and policy text.
 const Membership = lazy(() => import('./components/Membership'));
 const MembershipPolicy = lazy(() => import('./components/Membership').then((m) => ({ default: m.MembershipPolicy })));
 const HaateKhori = lazy(() => import('./components/HaateKhori'));
+if (HAATE_KHORI_PATHS.includes(window.location.pathname)) prefetchHaateKhori();
 const MemberAgreement = lazy(() => import('./components/MemberAgreement'));
 
 interface AppProps {
@@ -145,10 +147,13 @@ function App({ googleClientId }: AppProps = {}) {
   const isDonatePage = currentPath === '/donate' || currentPath === '/donate/success';
   const isBijoyaPage = currentPath === '/bijoya' || currentPath === '/bijoya/' || currentPath === '/bijoya-sammilani' || currentPath === '/bijoya-sammilani/';
   const isChaduibhatiPage = currentPath === '/chaduibhati' || currentPath === '/chaduibhati/';
-  const isHaateKhoriPage = ['/haate-khori', '/haate-khori/', '/haate_khori', '/haate_khori/'].includes(currentPath);
+  const isHaateKhoriPage = HAATE_KHORI_PATHS.includes(currentPath);
 
+  // Bijoya, Chaduibhati and Donate can't be opened from the Haat-e-Khori page, and each fetches
+  // prices and the payment tools when it mounts, so leave them off there to keep it quick.
   const renderModals = () => (
     <>
+      {!isHaateKhoriPage && (<>
       <BijoyaRegistrationModal
         isOpen={showBijoyaModal}
         onClose={() => setShowBijoyaModal(false)}
@@ -165,6 +170,7 @@ function App({ googleClientId }: AppProps = {}) {
         onOpenMembership={handleOpenMembership}
         onOpenLogin={() => setShowLoginModal(true)}
       />
+      </>)}
       <LoginModal
         isOpen={showLoginModal}
         onClose={handleCloseLoginModal}
@@ -178,10 +184,12 @@ function App({ googleClientId }: AppProps = {}) {
         onOpenMembershipRegistration={handleOpenMembership}
         userPicture={userPicture}
       />
-      <DonateModal
-        isOpen={showDonateModal}
-        onClose={() => setShowDonateModal(false)}
-      />
+      {!isHaateKhoriPage && (
+        <DonateModal
+          isOpen={showDonateModal}
+          onClose={() => setShowDonateModal(false)}
+        />
+      )}
       <CookieBanner />
       {/* Every active member accepts the Member Agreement once. Not on the policy page, which they may want to read in full. */}
       {isLoggedIn && agreementRequired && !isPolicyPage && (

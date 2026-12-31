@@ -71,6 +71,25 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
 
 export const fetchHaateKhori = () => request<HaateKhoriInfo>('');
 
+export const HAATE_KHORI_PATHS = ['/haate-khori', '/haate-khori/', '/haate_khori', '/haate_khori/'];
+
+let early: Promise<HaateKhoriInfo> | null = null;
+
+/** Ask for the seats as soon as the site starts, before the page's own code has downloaded. */
+export const prefetchHaateKhori = () => {
+  if (!early) {
+    early = fetchHaateKhori();
+    early.catch(() => {}); // handled when the page takes it
+  }
+};
+
+/** The early answer once, then fresh requests (after a booking, for example). */
+export const loadHaateKhori = () => {
+  const answer = early ?? fetchHaateKhori();
+  early = null;
+  return answer;
+};
+
 export const createHaateKhoriOrder = (order: HaateKhoriOrder & { return_url: string; notify_url: string }) =>
   request<{ order_id: string; payment_session_id: string; amount: number }>('/orders', order);
 
