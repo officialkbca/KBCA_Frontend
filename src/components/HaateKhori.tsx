@@ -8,7 +8,7 @@ import {
   ConfirmedBooking,
   FALLBACK_INFO,
   HaateKhoriInfo,
-  fetchHaateKhori,
+  loadHaateKhori,
   inr,
 } from '../utils/haateKhori';
 
@@ -38,7 +38,7 @@ export default function HaateKhori({ userName, userEmail, userPhone }: Props) {
   const [booking, setBooking] = useState<ConfirmedBooking | null>(null);
 
   const load = useCallback(() => {
-    fetchHaateKhori()
+    loadHaateKhori()
       .then((data) => { setInfo(data); setOffline(false); })
       .catch(() => { setInfo((current) => current ?? FALLBACK_INFO); setOffline(true); });
   }, []);
